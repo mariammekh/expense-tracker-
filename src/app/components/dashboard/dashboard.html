@@ -1,0 +1,35 @@
+<div class="dashboard">
+  <h2>Dashboard</h2>
+
+  <div class="stats">
+    <div class="card income-card">
+      <h3>Total Income</h3>
+      <p class="amount">${{ totalIncome }}</p>
+    </div>
+
+    <div class="card expense-card">
+      <h3>Total Expenses</h3>
+      <p class="amount">${{ totalExpense }}</p>
+    </div>
+
+    <div class="card balance-card" [class.positive]="balance >= 0">
+      <h3>Balance</h3>
+      <p class="amount">${{ balance }}</p>
+    </div>
+  </div>
+
+  <div class="recent">
+    <h3>Recent Transactions</h3>
+    <div *ngFor="let t of recentTransactions" class="transaction-item">
+      <div class="transaction-info">
+        <strong>{{ t.description }}</strong>
+        <span class="category">{{ t.category }}</span>
+        <span class="date">{{ t.date | date }}</span>
+      </div>
+      <div class="amount" [class.income]="t.type === 'income'">
+        {{ t.type === 'income' ? '+' : '-' }}${{ t.amount }}
+      </div>
+    </div>
+    <div *ngIf="recentTransactions.length === 0" class="empty">No transactions yet. Add some!</div>
+  </div>
+</div>

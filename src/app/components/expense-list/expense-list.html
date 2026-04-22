@@ -1,0 +1,42 @@
+<div class="transactions-container">
+  <h2>Transactions</h2>
+
+  <!-- Add Transaction Form -->
+  <div class="add-form">
+    <h3>Add New Transaction</h3>
+    <div class="form-row">
+      <input [(ngModel)]="newTransaction.description" placeholder="Description" class="input" />
+      <input [(ngModel)]="newTransaction.amount" type="number" placeholder="Amount" class="input" />
+      <select [(ngModel)]="newTransaction.type" class="input">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
+      <select [(ngModel)]="newTransaction.category" class="input">
+        <option *ngFor="let cat of getCategories()" [value]="cat">{{ cat }}</option>
+      </select>
+      <input [(ngModel)]="newTransaction.date" type="date" class="input" />
+      <button (click)="addTransaction()" class="btn btn-primary">Add</button>
+    </div>
+  </div>
+
+  <!-- Transactions List -->
+  <div class="transactions-list">
+    <div *ngFor="let t of transactions" class="transaction-card">
+      <div class="transaction-details">
+        <h4>{{ t.description }}</h4>
+        <div class="meta">
+          <span class="category">{{ t.category }}</span>
+          <span class="date">{{ t.date | date }}</span>
+        </div>
+      </div>
+      <div class="transaction-amount" [class.income]="t.type === 'income'">
+        {{ t.type === 'income' ? '+' : '-' }}${{ t.amount }}
+      </div>
+      <button (click)="deleteTransaction(t.id!)" class="btn-delete">Delete</button>
+    </div>
+
+    <div *ngIf="transactions.length === 0" class="empty">
+      No transactions yet. Add your first one!
+    </div>
+  </div>
+</div>
