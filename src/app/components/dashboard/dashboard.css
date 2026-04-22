@@ -9,9 +9,10 @@ h2 {
   margin-bottom: 20px;
 }
 
-.stats {
+
+.summary-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   margin-bottom: 30px;
 }
@@ -20,51 +21,73 @@ h2 {
   background: white;
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-.income-card {
-  border-bottom: 4px solid #4CAF50;
+.card-income {
+  border-left: 4px solid #4CAF50;
 }
 
-.expense-card {
-  border-bottom: 4px solid #F44336;
+.card-expense {
+  border-left: 4px solid #F44336;
 }
 
-.balance-card {
-  border-bottom: 4px solid #2196F3;
-}
-
-.balance-card.positive {
-  border-bottom-color: #4CAF50;
+.card-balance {
+  border-left: 4px solid #2196F3;
 }
 
 .card h3 {
   margin: 0 0 10px 0;
-  font-size: 16px;
+  font-size: 14px;
   color: #666;
 }
 
-.amount {
-  font-size: 32px;
+.card-amount {
+  font-size: 28px;
   font-weight: bold;
   margin: 0;
 }
 
-.recent {
+
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.chart-box {
   background: white;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-.recent h3 {
+.chart-box h3 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  color: #333;
+}
+
+.chart-container {
+  min-height: 300px;
+}
+
+
+.recent-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.recent-section h3 {
   margin: 0 0 15px 0;
   color: #333;
 }
 
-.transaction-item {
+.transaction {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -72,29 +95,45 @@ h2 {
   border-bottom: 1px solid #eee;
 }
 
-.transaction-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .category {
-  font-size: 12px;
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  font-size: 11px;
   color: #666;
 }
 
 .date {
+  display: inline-block;
+  margin-left: 10px;
   font-size: 11px;
   color: #999;
 }
 
-.income {
-  color: #4CAF50;
+.transaction-amount {
+  font-size: 16px;
   font-weight: bold;
 }
 
-.empty {
+.text-income {
+  color: #4CAF50;
+}
+
+.no-data {
   text-align: center;
   padding: 40px;
   color: #999;
+}
+
+
+@media (max-width: 768px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .card-amount {
+    font-size: 22px;
+  }
 }

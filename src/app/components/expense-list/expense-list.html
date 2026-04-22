@@ -1,8 +1,73 @@
 <div class="transactions-container">
   <h2>Transactions</h2>
 
-  <!-- Add Transaction Form -->
-  <div class="add-form">
+  <div class="button-group">
+    <button (click)="toggleForm()" class="btn btn-primary">
+      {{ showAddForm ? 'Cancel' : '+ Add Transaction' }}
+    </button>
+    <button (click)="toggleFilters()" class="btn btn-secondary">
+      {{ showFilters ? 'Hide Filters' : '🔍 Show Filters' }}
+    </button>
+  </div>
+
+  <div class="filters-section" *ngIf="showFilters">
+    <h3>Filter Transactions</h3>
+    <div class="filters-row">
+      <div class="filter-group">
+        <label>Start Date</label>
+        <input
+          type="date"
+          [(ngModel)]="filterStartDate"
+          (change)="applyFilters()"
+          class="filter-input"
+        />
+      </div>
+      <div class="filter-group">
+        <label>End Date</label>
+        <input
+          type="date"
+          [(ngModel)]="filterEndDate"
+          (change)="applyFilters()"
+          class="filter-input"
+        />
+      </div>
+      <div class="filter-group">
+        <label>Category</label>
+        <select [(ngModel)]="filterCategory" (change)="applyFilters()" class="filter-input">
+          <option value="">All Categories</option>
+          <option *ngFor="let cat of expenseCategories" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Min Amount</label>
+        <input
+          type="number"
+          [(ngModel)]="filterMinAmount"
+          (change)="applyFilters()"
+          placeholder="Min $"
+          class="filter-input"
+        />
+      </div>
+      <div class="filter-group">
+        <label>Max Amount</label>
+        <input
+          type="number"
+          [(ngModel)]="filterMaxAmount"
+          (change)="applyFilters()"
+          placeholder="Max $"
+          class="filter-input"
+        />
+      </div>
+      <div class="filter-group">
+        <button (click)="clearFilters()" class="btn-clear">Clear All</button>
+      </div>
+    </div>
+    <div class="filter-summary" *ngIf="filteredTransactions.length !== transactions.length">
+      Showing {{ filteredTransactions.length }} of {{ transactions.length }} transactions
+    </div>
+  </div>
+
+  <div class="add-form" *ngIf="showAddForm">
     <h3>Add New Transaction</h3>
     <div class="form-row">
       <input [(ngModel)]="newTransaction.description" placeholder="Description" class="input" />
@@ -15,13 +80,12 @@
         <option *ngFor="let cat of getCategories()" [value]="cat">{{ cat }}</option>
       </select>
       <input [(ngModel)]="newTransaction.date" type="date" class="input" />
-      <button (click)="addTransaction()" class="btn btn-primary">Add</button>
+      <button (click)="addTransaction()" class="btn btn-success">Save</button>
     </div>
   </div>
 
-  <!-- Transactions List -->
   <div class="transactions-list">
-    <div *ngFor="let t of transactions" class="transaction-card">
+    <div *ngFor="let t of filteredTransactions" class="transaction-card">
       <div class="transaction-details">
         <h4>{{ t.description }}</h4>
         <div class="meta">
@@ -35,8 +99,6 @@
       <button (click)="deleteTransaction(t.id!)" class="btn-delete">Delete</button>
     </div>
 
-    <div *ngIf="transactions.length === 0" class="empty">
-      No transactions yet. Add your first one!
-    </div>
+    <div *ngIf="filteredTransactions.length === 0" class="empty">No transactions found.</div>
   </div>
 </div>

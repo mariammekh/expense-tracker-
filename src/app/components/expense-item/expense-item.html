@@ -9,6 +9,6 @@
   </div>
   <div class="actions">
     <button (click)="onEdit.emit(transaction)" class="btn-edit">Edit</button>
-    <button (click)="onDelete.emit(transaction.id)" class="btn-delete">Delete</button>
+    <button (click)="onDelete.emit(transaction.id!)" class="btn-delete">Delete</button>
   </div>
 </div>

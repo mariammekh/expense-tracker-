@@ -1,35 +1,86 @@
 <div class="dashboard">
   <h2>Dashboard</h2>
 
-  <div class="stats">
-    <div class="card income-card">
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <div class="card card-income">
       <h3>Total Income</h3>
-      <p class="amount">${{ totalIncome }}</p>
+      <p class="card-amount">${{ totalIncome }}</p>
     </div>
-
-    <div class="card expense-card">
+    <div class="card card-expense">
       <h3>Total Expenses</h3>
-      <p class="amount">${{ totalExpense }}</p>
+      <p class="card-amount">${{ totalExpense }}</p>
     </div>
-
-    <div class="card balance-card" [class.positive]="balance >= 0">
+    <div class="card card-balance">
       <h3>Balance</h3>
-      <p class="amount">${{ balance }}</p>
+      <p class="card-amount">${{ balance }}</p>
     </div>
   </div>
 
-  <div class="recent">
-    <h3>Recent Transactions</h3>
-    <div *ngFor="let t of recentTransactions" class="transaction-item">
-      <div class="transaction-info">
-        <strong>{{ t.description }}</strong>
-        <span class="category">{{ t.category }}</span>
-        <span class="date">{{ t.date | date }}</span>
+  <!-- Charts Row -->
+  <div class="charts-row">
+    <!-- Pie Chart: Category-wise Spending -->
+    <div class="chart-box">
+      <h3>Category-wise Spending</h3>
+      <div class="chart-container">
+        <canvas
+          baseChart
+          [data]="{
+            labels: pieChartLabels,
+            datasets: [
+              {
+                data: pieChartData,
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'],
+              },
+            ],
+          }"
+          [type]="pieChartType"
+          [options]="pieChartOptions"
+        >
+        </canvas>
       </div>
-      <div class="amount" [class.income]="t.type === 'income'">
-        {{ t.type === 'income' ? '+' : '-' }}${{ t.amount }}
+      <div *ngIf="pieChartData.length === 0" class="no-data">
+        No expense data yet. Add some expenses!
       </div>
     </div>
-    <div *ngIf="recentTransactions.length === 0" class="empty">No transactions yet. Add some!</div>
+
+    <!-- Bar Chart: Income vs Expense -->
+    <div class="chart-box">
+      <h3>Income vs Expense</h3>
+      <div class="chart-container">
+        <canvas
+          baseChart
+          [data]="{
+            labels: barChartLabels,
+            datasets: [
+              { data: barChartData, backgroundColor: ['#4CAF50', '#F44336'], label: 'Amount ($)' },
+            ],
+          }"
+          [type]="barChartType"
+          [options]="barChartOptions"
+        >
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Transactions -->
+  <div class="recent-section">
+    <h3>Recent Transactions</h3>
+    <div class="transaction-list">
+      <div *ngFor="let t of recentTransactions" class="transaction">
+        <div>
+          <strong>{{ t.description }}</strong>
+          <span class="category">{{ t.category }}</span>
+          <span class="date">{{ t.date | date }}</span>
+        </div>
+        <div class="transaction-amount" [class.text-income]="t.type === 'income'">
+          {{ t.type === 'income' ? '+' : '-' }}${{ t.amount }}
+        </div>
+      </div>
+      <div *ngIf="recentTransactions.length === 0" class="no-data">
+        No transactions yet. Go to Transactions page to add some!
+      </div>
+    </div>
   </div>
 </div>
