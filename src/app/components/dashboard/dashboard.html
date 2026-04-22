@@ -1,35 +1,113 @@
 <div class="dashboard">
   <h2>Dashboard</h2>
 
-  <div class="stats">
+  <div class="summary-cards">
     <div class="card income-card">
       <h3>Total Income</h3>
-      <p class="amount">${{ totalIncome }}</p>
+      <p class="amount">${{ totalIncome | number }}</p>
     </div>
-
     <div class="card expense-card">
       <h3>Total Expenses</h3>
-      <p class="amount">${{ totalExpense }}</p>
+      <p class="amount">${{ totalExpense | number }}</p>
     </div>
-
-    <div class="card balance-card" [class.positive]="balance >= 0">
+    <div class="card balance-card">
       <h3>Balance</h3>
-      <p class="amount">${{ balance }}</p>
+      <p class="amount" [style.color]="balance >= 0 ? '#4CAF50' : '#F44336'">
+        ${{ balance | number }}
+      </p>
     </div>
   </div>
 
-  <div class="recent">
-    <h3>Recent Transactions</h3>
-    <div *ngFor="let t of recentTransactions" class="transaction-item">
-      <div class="transaction-info">
-        <strong>{{ t.description }}</strong>
-        <span class="category">{{ t.category }}</span>
-        <span class="date">{{ t.date | date }}</span>
+  <div class="chart-section">
+    <h3>Income vs Expense</h3>
+    <div class="comparison-chart">
+      <div class="comparison-item">
+        <div class="comparison-label">Income</div>
+        <div class="bar-container">
+          <div class="bar-fill income-fill" [style.width.%]="getIncomePercent()"></div>
+        </div>
+        <div class="comparison-value">${{ totalIncome | number }}</div>
       </div>
-      <div class="amount" [class.income]="t.type === 'income'">
-        {{ t.type === 'income' ? '+' : '-' }}${{ t.amount }}
+      <div class="comparison-item">
+        <div class="comparison-label">Expense</div>
+        <div class="bar-container">
+          <div class="bar-fill expense-fill" [style.width.%]="getExpensePercent()"></div>
+        </div>
+        <div class="comparison-value">${{ totalExpense | number }}</div>
       </div>
     </div>
-    <div *ngIf="recentTransactions.length === 0" class="empty">No transactions yet. Add some!</div>
+  </div>
+
+  <div class="chart-section">
+    <h3>Category-wise Spending</h3>
+    <div class="pie-container">
+      <div class="pie-chart" *ngIf="categorySpending.length > 0">
+        <div
+          *ngFor="let cat of categorySpending; let i = index"
+          class="pie-slice"
+          [style.transform]="'rotate(' + getPieRotation(i) + 'deg)'"
+          [style.backgroundColor]="getColor(cat.name)"
+        >
+          <div
+            class="pie-slice-inner"
+            [style.transform]="'rotate(' + (getPieRotation(i + 1) - getPieRotation(i)) + 'deg)'"
+          ></div>
+        </div>
+        <div class="pie-center">
+          <span>${{ totalExpense | number }}</span>
+          <small>Total</small>
+        </div>
+      </div>
+
+      <div class="pie-legend">
+        <div *ngFor="let cat of categorySpending" class="legend-item">
+          <div class="legend-color" [style.backgroundColor]="getColor(cat.name)"></div>
+          <span class="legend-name">{{ cat.name }}</span>
+          <span class="legend-percent">{{ cat.percentage | number: '1.1-1' }}%</span>
+        </div>
+      </div>
+      <div *ngIf="categorySpending.length === 0" class="no-data">No expenses yet. Add some!</div>
+    </div>
+  </div>
+
+  <div class="category-section">
+    <h3>Category Breakdown</h3>
+    <div class="category-list">
+      <div *ngFor="let cat of categorySpending" class="category-card">
+        <div class="category-header">
+          <span class="category-name">{{ cat.name }}</span>
+          <span class="category-amount">${{ cat.amount | number }}</span>
+        </div>
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            [style.width.%]="cat.percentage"
+            [style.backgroundColor]="getColor(cat.name)"
+          ></div>
+        </div>
+        <div class="category-footer">
+          <span>{{ cat.percentage | number: '1.1-1' }}% of total expenses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="recent-section">
+    <h3>Recent Transactions</h3>
+    <div class="transaction-list">
+      <div *ngFor="let t of recentTransactions" class="transaction">
+        <div class="transaction-info">
+          <strong>{{ t.description }}</strong>
+          <span class="category-badge">{{ t.category }}</span>
+          <span class="date">{{ t.date | date: 'MMM d, y' }}</span>
+        </div>
+        <div class="transaction-amount" [style.color]="t.type === 'income' ? '#4CAF50' : '#F44336'">
+          {{ t.type === 'income' ? '+' : '-' }}${{ t.amount | number }}
+        </div>
+      </div>
+      <div *ngIf="recentTransactions.length === 0" class="no-data">
+        No transactions yet. Go to Transactions page!
+      </div>
+    </div>
   </div>
 </div>

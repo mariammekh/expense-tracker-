@@ -1,0 +1,68 @@
+<div class="budget-container">
+  <h2>Budget Planning</h2>
+
+  <div class="debug-info" *ngIf="transactions.length > 0">
+    <h4>Your Transactions ({{ transactions.length }})</h4>
+    <div *ngFor="let t of transactions.slice(0, 5)" class="debug-item">
+      {{ t.description }} - ${{ t.amount }} - {{ t.category }} - {{ t.date | date: 'yyyy-MM' }}
+    </div>
+  </div>
+
+  <div *ngIf="alerts.length > 0" class="alerts">
+    <h3>Budget Alerts</h3>
+    <div *ngFor="let alert of alerts" class="alert" [class.alert-danger]="alert.exceeded">
+      {{ alert.message }}
+    </div>
+  </div>
+
+  <div class="set-budget">
+    <h3>Set Monthly Budget</h3>
+    <div class="form-row">
+      <select [(ngModel)]="newBudget.category" class="input">
+        <option value="Food">Food</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Transport">Transport</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Bills">Bills</option>
+        <option value="Health">Health</option>
+      </select>
+      <input
+        [(ngModel)]="newBudget.limit"
+        type="number"
+        placeholder="Budget Limit ($)"
+        class="input"
+      />
+      <input [(ngModel)]="newBudget.month" type="month" class="input" />
+      <button (click)="addBudget()" class="btn-primary">Set Budget</button>
+    </div>
+  </div>
+
+  <div class="budget-list">
+    <h3>Your Budgets</h3>
+    <div *ngIf="budgets.length === 0" class="empty">
+      No budgets set. Use the form above to create your first budget!
+    </div>
+    <div *ngFor="let budget of budgets" class="budget-card">
+      <div class="budget-header">
+        <strong>{{ budget.category }}</strong>
+        <span class="month">{{ budget.month }}</span>
+        <button (click)="deleteBudget(budget.id)" class="btn-delete">Delete</button>
+      </div>
+      <div class="budget-stats">
+        <span>Budget: ${{ budget.limit }}</span>
+        <span>Spent: ${{ budget.spent }}</span>
+        <span>Remaining: ${{ getRemaining(budget) }}</span>
+      </div>
+      <div class="progress">
+        <div
+          class="progress-fill"
+          [style.width.%]="getPercent(budget)"
+          [style.backgroundColor]="
+            getPercent(budget) >= 100 ? '#F44336' : getPercent(budget) >= 80 ? '#FF9800' : '#4CAF50'
+          "
+        ></div>
+      </div>
+      <div class="percent-text">{{ getPercent(budget).toFixed(1) }}% used</div>
+    </div>
+  </div>
+</div>

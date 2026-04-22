@@ -1,9 +1,12 @@
 <div class="app">
-  <nav class="navbar">
+  <nav class="navbar" *ngIf="isLoggedIn">
     <h1>Expense Tracker</h1>
     <div class="nav-links">
+      <span class="user-name">Welcome, {{ userName }}</span>
       <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
       <a routerLink="/transactions" routerLinkActive="active">Transactions</a>
+      <a routerLink="/budget" routerLinkActive="active">Budget</a>
+      <button (click)="logout()" class="logout-btn">Logout</button>
     </div>
   </nav>
   <div class="content">
